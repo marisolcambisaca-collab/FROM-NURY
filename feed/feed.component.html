@@ -1,0 +1,55 @@
+<div class="page-layout">
+  <app-navbar></app-navbar>
+
+  <div class="page-content">
+    <app-stories-bar></app-stories-bar>
+
+    <div class="feed-grid">
+      <main class="feed-main">
+        @if (loading()) {
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        } @else {
+          @for (post of posts(); track post.id) {
+            <app-post-card [post]="post"></app-post-card>
+          }
+        }
+      </main>
+
+      <aside class="feed-sidebar">
+        <div class="suggestions-section">
+          <div class="suggestions-header">
+            <span>Sugerencias para ti</span>
+            <button class="see-all-btn">Ver todo</button>
+          </div>
+
+          @for (user of suggestions(); track user.id) {
+            <div class="suggestion-item">
+              <div class="suggestion-avatar" [style.background]="user.avatarColor">
+                {{ user.avatarLetter }}
+                @if (user.isVerified) {
+                  <svg class="verified-sm" viewBox="0 0 24 24" fill="#0095f6">
+                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                }
+              </div>
+              <div class="suggestion-info">
+                <span class="suggestion-username">{{ user.username }}</span>
+                <span class="suggestion-reason">Sugerido para ti</span>
+              </div>
+              <button class="follow-btn" [class.following]="isFollowing(user.id)" (click)="toggleFollow(user.id)">
+                {{ isFollowing(user.id) ? 'Siguiendo' : 'Seguir' }}
+              </button>
+            </div>
+          }
+        </div>
+
+        <div class="sidebar-footer">
+          <a href="#">Acerca de</a> · <a href="#">Ayuda</a> · <a href="#">Privacidad</a> · <a href="#">Términos</a>
+          <p>© 2026 INSTAGRAM CLONE</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>

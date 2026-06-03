@@ -1,0 +1,93 @@
+<div class="auth-wrapper">
+
+  <div class="auth-card">
+    <div class="logo-section">
+       <img src="/assets/images/LogoAB.png" alt="PhotoGram" class="ig-logo">
+      <p class="tagline">Regístrate para ver fotos y videos de tus amigos.</p>
+    </div>
+
+    <div class="success-banner" *ngIf="success()">
+      ✅ Cuenta creada. Redirigiendo al login…
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="auth-form" *ngIf="!success()">
+      <div class="field-group" [class.error]="nameCtrl.invalid && nameCtrl.touched">
+        <input formControlName="nameUser" type="text" placeholder="Nombre completo" autocomplete="name" />
+        <span class="field-error" *ngIf="nameCtrl.invalid && nameCtrl.touched">
+          Mínimo 5 caracteres, máximo 50
+        </span>
+      </div>
+
+      <div class="field-group" [class.error]="emailCtrl.invalid && emailCtrl.touched">
+        <input formControlName="email" type="email" placeholder="Correo electrónico" autocomplete="email" />
+        <span class="field-error" *ngIf="emailCtrl.invalid && emailCtrl.touched">
+          Ingresa un correo válido
+        </span>
+      </div>
+
+      <div class="field-group" [class.error]="passwordCtrl.invalid && passwordCtrl.touched">
+        <div class="password-wrapper">
+          <input
+            formControlName="password"
+            [type]="showPassword() ? 'text' : 'password'"
+            placeholder="Contraseña (mín. 10 caracteres)"
+            autocomplete="new-password"
+          />
+          <button type="button" class="toggle-pw" (click)="showPassword.set(!showPassword())">
+            {{ showPassword() ? 'Ocultar' : 'Mostrar' }}
+          </button>
+        </div>
+        <span class="field-error" *ngIf="passwordCtrl.invalid && passwordCtrl.touched">
+          Mínimo 10 caracteres
+        </span>
+      </div>
+
+      <div class="field-group" [class.error]="rewriteCtrl.invalid && rewriteCtrl.touched">
+        <input
+          formControlName="rewritePassword"
+          [type]="showPassword() ? 'text' : 'password'"
+          placeholder="Confirmar contraseña"
+          autocomplete="new-password"
+        />
+        <span class="field-error" *ngIf="rewriteCtrl.errors?.['passwordMismatch'] && rewriteCtrl.touched">
+          Las contraseñas no coinciden
+        </span>
+      </div>
+
+      <div class="field-group">
+        <label class="select-label">Tipo de cuenta</label>
+        <div class="type-grid">
+          <label
+            *ngFor="let t of userTypes"
+            class="type-option"
+            [class.selected]="typeCtrl.value === t.value"
+          >
+            <input type="radio" formControlName="typeUser" [value]="t.value" hidden />
+<span class="type-icon"><i [class]="t.icon"></i></span>            <span class="type-label">{{ t.label }}</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field-group visibility-toggle">
+        <label class="toggle-label">
+          <span>Cuenta pública</span>
+          <div class="toggle-switch" [class.on]="form.get('visibility')!.value">
+            <input type="checkbox" formControlName="visibility" hidden />
+            <div class="toggle-knob" (click)="form.get('visibility')!.setValue(!form.get('visibility')!.value)"></div>
+          </div>
+        </label>
+      </div>
+
+      <div class="api-error" *ngIf="error()">{{ error() }}</div>
+
+      <button type="submit" class="btn-primary" [disabled]="loading()">
+        <span *ngIf="!loading()">Crear cuenta</span>
+        <span *ngIf="loading()" class="spinner"></span>
+      </button>
+    </form>
+  </div>
+
+  <div class="auth-card auth-bottom-card">
+    <p>¿Ya tienes una cuenta? <a routerLink="/auth/login">Inicia sesión</a></p>
+  </div>
+</div>

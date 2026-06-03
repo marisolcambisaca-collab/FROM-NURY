@@ -1,0 +1,57 @@
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <div class="logo-section">
+      <img src="/assets/images/LogoAB.png" alt="PhotoGram" class="ig-logo">
+      <h1 class="app-name">PhotoGram</h1>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="auth-form">
+      <div class="field-group" [class.error]="emailCtrl.invalid && emailCtrl.touched">
+        <input
+          formControlName="email"
+          type="email"
+          placeholder="Correo electrónico"
+          autocomplete="email"
+        />
+        <span class="field-error" *ngIf="emailCtrl.invalid && emailCtrl.touched">
+          Ingresa un correo válido
+        </span>
+      </div>
+
+      <div class="field-group" [class.error]="passwordCtrl.invalid && passwordCtrl.touched">
+        <div class="password-wrapper">
+          <input
+            formControlName="password"
+            [type]="showPassword() ? 'text' : 'password'"
+            placeholder="Contraseña"
+            autocomplete="current-password"
+          />
+          <button type="button" class="toggle-pw" (click)="showPassword.set(!showPassword())">
+            {{ showPassword() ? 'Ocultar' : 'Mostrar' }}
+          </button>
+        </div>
+        <span class="field-error" *ngIf="passwordCtrl.invalid && passwordCtrl.touched">
+          La contraseña es requerida
+        </span>
+      </div>
+
+      <div class="api-error" *ngIf="error()">{{ error() }}</div>
+
+      <button type="submit" class="btn-primary" [disabled]="loading()">
+        <span *ngIf="!loading()">Iniciar sesión</span>
+        <span *ngIf="loading()" class="spinner"></span>
+      </button>
+    </form>
+
+    <div class="divider"><span>O</span></div>
+
+    <div class="auth-footer">
+      ¿No tienes una cuenta?
+      <a routerLink="/auth/register">Regístrate</a>
+    </div>
+  </div>
+
+  <div class="auth-card auth-bottom-card">
+    <p>¿Olvidaste tu contraseña? <a href="#">Obtener ayuda</a></p>
+  </div>
+</div>

@@ -1,0 +1,65 @@
+<div class="buscar-panel">
+  <div class="buscar-header">
+    <h3>Buscar</h3>
+  </div>
+
+  <div class="buscar-input-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="search-icon">
+      <circle cx="11" cy="11" r="8"/>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <input
+      type="text"
+      placeholder="Buscar personas..."
+      [value]="query()"
+      (input)="onInput($event)"
+      class="buscar-input"
+      autofocus
+    />
+  </div>
+
+  <div class="buscar-resultados">
+    @if (loading()) {
+      <div class="buscar-skeleton">
+        <div class="skeleton-item" *ngFor="let i of [1,2,3]">
+          <div class="skeleton-avatar"></div>
+          <div class="skeleton-text">
+            <div class="skeleton-line wide"></div>
+            <div class="skeleton-line narrow"></div>
+          </div>
+        </div>
+      </div>
+    } @else if (results().length > 0) {
+      @for (user of results(); track user.idUser) {
+        <div class="result-item" (click)="goToProfile(user.idUser)">
+          <div class="result-avatar" [style.background]="getAvatarColor(user.nameUser)">
+            {{ user.nameUser.charAt(0).toUpperCase() }}
+          </div>
+          <div class="result-info">
+            <span class="result-name">{{ user.nameUser }}</span>
+            <span class="result-handle">&#64;{{ user.nameUnUser }}</span>
+          </div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="result-arrow">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </div>
+      }
+    } @else if (searched() && query().length > 0) {
+      <div class="buscar-empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <p>No se encontraron resultados para <strong>{{ query() }}</strong></p>
+      </div>
+    } @else {
+      <div class="buscar-hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <p>Escribe un nombre para buscar personas</p>
+      </div>
+    }
+  </div>
+</div>
